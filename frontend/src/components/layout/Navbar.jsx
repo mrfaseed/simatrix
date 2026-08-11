@@ -38,28 +38,10 @@ function PixelTrail({ active }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute -bottom-1 left-1/2 flex -translate-x-1/2 gap-[3px] transition-all duration-300 ${
-        active ? "opacity-100" : "opacity-0 group-hover:opacity-70"
+      className={`pointer-events-none absolute -bottom-1.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent-gold transition-all duration-300 ${
+        active ? "opacity-100 scale-100" : "opacity-0 scale-50 group-hover:opacity-75 group-hover:scale-100"
       }`}
-    >
-      {[0, 1, 2, 3].map((i) => (
-        <span
-          key={i}
-          className="block h-[3px] w-[3px] rounded-[1px]"
-          style={{
-            background:
-              i === 0
-                ? "#1E8FE0"
-                : i === 1
-                ? "#4A2E9E"
-                : i === 2
-                ? "#7B2FCB"
-                : "#C026D3",
-            transform: active ? "translateY(0)" : `translateY(${i % 2 === 0 ? -1 : 1}px)`,
-          }}
-        />
-      ))}
-    </span>
+    />
   );
 }
 
@@ -83,7 +65,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -95,40 +77,22 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 shadow-[0_8px_30px_-12px_rgba(36,28,107,0.18)] backdrop-blur"
-          : "bg-white/80 backdrop-blur"
+          ? "bg-bg-surface-elevated/90 border-b border-border-default shadow-lg shadow-black/10 backdrop-blur-md"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      {/* hairline that carries the exact logo gradient, not a generic brand tint */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #1E8FE0 20%, #241C6B 50%, #7B2FCB 80%, transparent)",
-        }}
-      />
-
       <div
         ref={navRef}
         className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6"
       >
         <Link to="/" className="group flex items-center gap-2.5">
-          {/* logo carries its own gradient — no boxed background fighting it */}
           <img
             src="/simatrix_logo_only.svg"
             alt="Simatrix Academy Logo"
             className="h-9 w-auto transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="font-display text-lg font-extrabold tracking-tight">
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(90deg, #000000 0%, #241C6B 55%, #000000 100%)",
-              }}
-            >
-              Simatrix Academy
-            </span>
+          <span className="font-display text-lg font-extrabold tracking-tight text-text-primary">
+            Simatrix Academy
           </span>
         </Link>
 
@@ -150,25 +114,23 @@ export default function Navbar() {
                   key={c.id}
                   to={`/courses?category=${c.slug}`}
                   onClick={() => setOpenMenu(null)}
-                  className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition-colors hover:bg-[#1E8FE0]/5 hover:text-[#4A2E9E]"
+                  className="group flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm text-text-muted transition-colors hover:bg-bg-surface-elevated hover:text-brand-primary"
                 >
                   <span
-                    className="grid h-8 w-8 place-items-center rounded-lg text-white ring-1 ring-black/5 transition-transform group-hover:scale-105"
-                    style={{ background: "linear-gradient(135deg, #1E8FE0, #7B2FCB)" }}
+                    className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] text-brand-primary bg-bg-surface border border-border-default transition-transform group-hover:scale-105"
                   >
                     <i className={icon(c.icon)} />
                   </span>
                   <span>
                     {c.name}
-                    <span className="block text-xs text-slate-500">{(c.courses || []).length} courses</span>
+                    <span className="block text-xs text-text-muted">{(c.courses || []).length} courses</span>
                   </span>
                 </Link>
               ))}
               <Link
                 to="/courses"
                 onClick={() => setOpenMenu(null)}
-                className="col-span-2 mt-1 flex items-center justify-center gap-1 rounded-lg px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
-                style={{ background: "linear-gradient(90deg, #1E8FE0, #241C6B, #7B2FCB)" }}
+                className="col-span-2 mt-1 flex items-center justify-center gap-1 rounded-[var(--radius-md)] bg-gradient-to-r from-brand-primary to-brand-indigo px-3 py-2.5 text-sm font-semibold text-text-primary shadow-sm hover:brightness-110 transition"
               >
                 View all courses <i className="ti ti-arrow-right" />
               </Link>
@@ -182,26 +144,23 @@ export default function Navbar() {
               ))}
             </div>
           </Dropdown>
-          {/*  <TopLink to="/branches" label="Branches" />*/}
 
           <TopLink to="/contact" label="Contact" />
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-         
           <Button
             as={Link}
             to="/contact"
+            variant="accent"
             size="sm"
-            className="!border-0 !text-white"
-            style={{ background: "linear-gradient(90deg, #1E8FE0, #241C6B, #7B2FCB)" }}
           >
             Enquire Now
           </Button>
         </div>
 
         <button
-          className="grid h-11 w-11 place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-lg text-text-primary transition-colors hover:bg-bg-surface-elevated lg:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -223,8 +182,8 @@ function TopLink({ to, label }) {
       to={to}
       end={to === "/"}
       className={({ isActive }) =>
-        `group relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-          isActive ? "text-[#4A2E9E]" : "text-slate-600 hover:text-[#4A2E9E]"
+        `group relative rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-colors ${
+          isActive ? "text-brand-primary" : "text-text-muted hover:text-brand-primary"
         }`
       }
     >
@@ -243,8 +202,8 @@ function Dropdown({ label, open, onToggle, children }) {
     <div className="relative">
       <button
         onClick={onToggle}
-        className={`group relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-          open ? "text-[#4A2E9E]" : "text-slate-600 hover:text-[#4A2E9E]"
+        className={`group relative flex items-center gap-1 rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-colors ${
+          open ? "text-brand-primary" : "text-text-muted hover:text-brand-primary"
         }`}
       >
         {label}
@@ -252,8 +211,7 @@ function Dropdown({ label, open, onToggle, children }) {
         <PixelTrail active={open} />
       </button>
       {open && (
-        <div className="absolute left-0 top-full mt-2 overflow-hidden rounded-2xl bg-white shadow-2xl shadow-[#241C6B]/10 ring-1 ring-slate-900/5 animate-[fadeIn_.15s_ease-out]">
-          <div className="h-1" style={{ background: "linear-gradient(90deg, #1E8FE0, #241C6B, #7B2FCB, #C026D3)" }} />
+        <div className="absolute left-0 top-full mt-2 overflow-hidden rounded-[var(--radius-xl)] bg-bg-surface border border-border-default shadow-2xl animate-[fadeIn_var(--duration-micro)_ease-out]">
           {children}
         </div>
       )}
@@ -266,15 +224,10 @@ function MenuItem({ to, label, icon: ic, onClick }) {
     <Link
       to={to}
       onClick={onClick}
-      className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition-colors hover:bg-[#1E8FE0]/5 hover:text-[#4A2E9E]"
+      className="group flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm text-text-muted transition-colors hover:bg-bg-surface-elevated hover:text-text-primary"
     >
       <span
-        className="grid h-7 w-7 place-items-center rounded-md text-[#4A2E9E] ring-1 ring-[#1E8FE0]/15 transition-colors group-hover:text-white"
-        style={{ background: "linear-gradient(135deg, rgba(30,143,224,0.12), rgba(123,47,203,0.12))" }}
-        onMouseEnter={(e) => (e.currentTarget.style.background = "linear-gradient(135deg, #1E8FE0, #7B2FCB)")}
-        onMouseLeave={(e) =>
-          (e.currentTarget.style.background = "linear-gradient(135deg, rgba(30,143,224,0.12), rgba(123,47,203,0.12))")
-        }
+        className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] text-brand-primary bg-bg-surface border border-border-default group-hover:bg-brand-primary group-hover:text-text-primary group-hover:border-brand-primary transition-all duration-200"
       >
         <i className={`ti ${ic} text-base`} />
       </span>
@@ -288,11 +241,8 @@ function MobileMenu({ categories, onClose }) {
   const toggle = (s) => setSection((x) => (x === s ? null : s));
 
   return (
-    <div className="relative max-h-[80vh] overflow-y-auto bg-white lg:hidden">
-      <div
-        className="h-px"
-        style={{ background: "linear-gradient(90deg, transparent, #1E8FE0, #7B2FCB, transparent)" }}
-      />
+    <div className="relative max-h-[80vh] overflow-y-auto bg-bg-surface border-t border-border-default lg:hidden">
+      <div className="h-px bg-border-default" />
       <nav className="flex flex-col px-4 py-3">
         <MLink to="/" label="Home" onClose={onClose} />
 
@@ -316,8 +266,8 @@ function MobileMenu({ categories, onClose }) {
         <Button
           as={Link}
           to="/contact"
-          className="mt-3 !border-0 !text-white"
-          style={{ background: "linear-gradient(90deg, #1E8FE0, #241C6B, #7B2FCB)" }}
+          variant="accent"
+          className="mt-3 w-full"
           onClick={onClose}
         >
           Enquire Now
@@ -332,13 +282,13 @@ function MGroup({ label, open, onToggle, children }) {
     <div>
       <button
         onClick={onToggle}
-        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+        className="flex w-full items-center justify-between rounded-[var(--radius-md)] px-3 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-bg-surface-elevated"
       >
         {label}
         <i className={`ti ti-chevron-down text-xs transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="ml-3 border-l-2 pl-2" style={{ borderColor: "rgba(30,143,224,0.25)" }}>
+        <div className="ml-3 border-l-2 border-brand-primary/20 pl-2">
           {children}
         </div>
       )}
@@ -353,14 +303,9 @@ function MLink({ to, label, sub, onClose }) {
       end={to === "/"}
       onClick={onClose}
       className={({ isActive }) =>
-        `block rounded-lg px-3 py-2.5 ${sub ? "text-sm" : "text-sm font-medium"} ${
-          isActive ? "text-[#4A2E9E]" : "text-slate-700 hover:bg-slate-50"
+        `block rounded-[var(--radius-md)] px-3 py-2.5 ${sub ? "text-sm" : "text-sm font-medium"} transition-colors ${
+          isActive ? "text-brand-primary bg-brand-primary/5" : "text-text-muted hover:bg-bg-surface-elevated hover:text-text-primary"
         }`
-      }
-      style={({ isActive }) =>
-        isActive
-          ? { background: "linear-gradient(90deg, rgba(30,143,224,0.08), transparent)" }
-          : undefined
       }
     >
       {label}

@@ -34,36 +34,24 @@ export default function Footer() {
   ].filter(([, url]) => url);
 
   return (
-    <footer className="relative mt-24 overflow-hidden bg-gradient-to-b from-slate-950 via-[#150f3d] to-slate-950 text-slate-300">
-      {/* top gradient hairline — the exact logo gradient, not a generic tint */}
-      <div
-        className="absolute inset-x-0 top-0 h-px"
-        style={{
-          background: "linear-gradient(90deg, transparent, #1E8FE0 20%, #241C6B 50%, #7B2FCB 80%, transparent)",
-        }}
-      />
+    <footer className="relative mt-24 overflow-hidden bg-bg-surface border-t border-border-default text-text-muted">
       {/* ambient glow, split blue → violet like the two ends of the mark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full blur-[120px]"
-        style={{ background: "linear-gradient(90deg, rgba(30,143,224,0.18), rgba(123,47,203,0.18))" }}
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full blur-[120px] opacity-30"
+        style={{ background: "linear-gradient(90deg, rgba(0, 160, 248, 0.1), rgba(152, 0, 232, 0.1))" }}
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-4">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-display text-lg font-extrabold tracking-tight text-white">
+            <span className="font-display text-lg font-extrabold tracking-tight text-text-primary">
               Simatrix
-              <span
-                className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(90deg, #4FC3F7, #C084FC)" }}
-              >
-                Academy
-              </span>
+              <span className="text-brand-primary">Academy</span>
             </span>
           </div>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-text-muted">
             A software training institute delivering industry-aligned, hands-on
             programs with dedicated placement assistance across Tamil Nadu.
           </p>
@@ -76,9 +64,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="group grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-400 ring-1 ring-white/10 transition hover:text-white hover:ring-[#7B2FCB]/50"
-                onMouseEnter={(e) => (e.currentTarget.style.background = "linear-gradient(135deg, #1E8FE0, #7B2FCB)")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "")}
+                className="group grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-bg-surface border border-border-default text-text-muted hover:text-text-primary hover:bg-brand-primary hover:border-brand-primary transition-all duration-200"
               >
                 <i className={`ti ${icon} text-base`} />
               </a>
@@ -113,20 +99,20 @@ export default function Footer() {
         {/* Get in touch */}
         <div>
           <FooterHeading>Get in touch</FooterHeading>
-          <ul className="mt-5 space-y-4 text-sm text-slate-400">
+          <ul className="mt-5 space-y-4 text-sm text-text-muted">
             <li className="flex gap-3">
               <ContactIcon icon="ti-map-pin" />
               <span className="leading-relaxed">{address}</span>
             </li>
             <li className="flex items-center gap-3">
               <ContactIcon icon="ti-phone" />
-              <a href={`tel:${phone.replace(/\s/g, "")}`} className="transition hover:text-white">
+              <a href={`tel:${phone.replace(/\s/g, "")}`} className="transition hover:text-text-primary">
                 {phone}
               </a>
             </li>
             <li className="flex items-center gap-3">
               <ContactIcon icon="ti-mail" />
-              <a href={`mailto:${email}`} className="transition hover:text-white">
+              <a href={`mailto:${email}`} className="transition hover:text-text-primary">
                 {email}
               </a>
             </li>
@@ -135,13 +121,12 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="relative border-t border-white/10">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
-          <p>© {year} Elysium Academy. All rights reserved.</p>
+      <div className="relative border-t border-border-default">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-text-muted sm:flex-row sm:px-6">
+          <p>© {year} Simatrix Academy. All rights reserved.</p>
           <Link
             to="/admin/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 transition hover:border-[#7B2FCB]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-border-default px-3 py-1.5 transition hover:border-brand-primary/55 hover:text-text-primary"
           >
             <i className="ti ti-lock text-[13px]" />
             Admin Login
@@ -156,12 +141,9 @@ export default function Footer() {
 
 function FooterHeading({ children }) {
   return (
-    <h4 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white">
+    <h4 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-text-primary">
       {children}
-      <span
-        className="mt-3 block h-px w-9"
-        style={{ background: "linear-gradient(90deg, #4FC3F7, transparent)" }}
-      />
+      <span className="mt-3 block h-px w-9 bg-accent-gold" />
     </h4>
   );
 }
@@ -170,12 +152,9 @@ function FooterLink({ to, children }) {
   return (
     <Link
       to={to}
-      className="group inline-flex items-center text-slate-400 transition-colors hover:text-white"
+      className="group inline-flex items-center text-text-muted transition-colors hover:text-text-primary"
     >
-      <span
-        className="mr-0 h-px w-0 transition-all duration-300 group-hover:mr-2 group-hover:w-4"
-        style={{ background: "linear-gradient(90deg, #4FC3F7, #C084FC)" }}
-      />
+      <span className="mr-0 h-px w-0 transition-all duration-300 group-hover:mr-2 group-hover:w-4 bg-brand-primary" />
       {children}
     </Link>
   );
@@ -183,10 +162,7 @@ function FooterLink({ to, children }) {
 
 function ContactIcon({ icon }) {
   return (
-    <span
-      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#8AD1FF] ring-1 ring-white/10"
-      style={{ background: "linear-gradient(135deg, rgba(30,143,224,0.2), rgba(123,47,203,0.12))" }}
-    >
+    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-md)] text-brand-primary bg-bg-surface-elevated border border-border-default">
       <i className={`ti ${icon} text-sm`} />
     </span>
   );

@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { api } from "../api/client";
 import { icon } from "../lib/icons";
-import { Section, Spinner, Reveal, Hairline } from "../components/ui";
+import { Section, Spinner, Reveal, Hairline, SectionHeading, Counter, Button, inputClass } from "../components/ui";
 import CourseCard from "../components/CourseCard";
 import EnquiryForm from "../components/EnquiryForm";
 import { useSeo } from "../lib/useSeo";
@@ -433,7 +433,7 @@ function ProgramApplyModal({ program, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] grid place-items-center overflow-y-hidden bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] grid place-items-center overflow-y-hidden bg-slate-950/60 p-4 backdrop-blur-sm"
       style={{ overscrollBehavior: "contain" }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -444,17 +444,14 @@ function ProgramApplyModal({ program, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="program-modal-title"
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-xl)] border border-border-default bg-bg-surface shadow-2xl"
       >
-        <div className="h-1 w-full" style={{ background: BRAND_GRADIENT }} />
-
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
           data-cursor="hover"
-          className="absolute right-3 top-4 grid h-8 w-8 place-items-center rounded-full text-lg hover:bg-black/5"
-          style={{ color: LIGHT_TEXT }}
+          className="absolute right-3 top-4 grid h-8 w-8 place-items-center rounded-full text-lg text-text-muted hover:bg-bg-surface-elevated hover:text-text-primary"
         >
           <i className="ti ti-x" />
         </button>
@@ -463,34 +460,32 @@ function ProgramApplyModal({ program, onClose }) {
           {status === "success" ? (
             <div className="py-6 text-center">
               <span
-                className="mx-auto grid h-14 w-14 place-items-center rounded-full text-2xl text-white"
-                style={{ background: BRAND_GRADIENT }}
+                className="mx-auto grid h-14 w-14 place-items-center rounded-full text-2xl text-brand-primary bg-brand-primary/10 border border-brand-primary/20"
               >
                 <i className="ti ti-check" />
               </span>
-              <h3 className="mt-4 font-display text-xl font-semibold tracking-tight" style={{ color: HEADING_DARK }}>
+              <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-text-primary">
                 You're all set!
               </h3>
-              <p className="mt-2 text-sm leading-relaxed" style={{ color: BODY_TEXT }}>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
                 Thanks, {form.name.split(" ")[0]}. Our team will reach out to you shortly.
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 data-cursor="hover"
-                className="mt-6 rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition-all duration-500"
-                style={{ background: BRAND_GRADIENT }}
+                className="mt-6 rounded-[var(--radius-md)] px-6 py-2.5 text-sm font-semibold text-text-primary bg-brand-primary hover:brightness-110 transition-all duration-200"
               >
                 Close
               </button>
             </div>
           ) : (
             <>
-              <h3 id="program-modal-title" className="font-display text-xl font-semibold tracking-tight" style={{ color: HEADING_DARK }}>
+              <h3 id="program-modal-title" className="font-display text-xl font-semibold tracking-tight text-text-primary">
                 {meta.title || "Apply Now"}
               </h3>
               {meta.subtitle && (
-                <p className="mt-1.5 text-sm leading-relaxed" style={{ color: BODY_TEXT }}>
+                <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
                   {meta.subtitle}
                 </p>
               )}
@@ -503,7 +498,7 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.name}
                     onChange={update("name")}
                     placeholder="Your full name"
-                    className="modal-input"
+                    className={inputClass}
                   />
                 </Field>
                 <Field label="Email">
@@ -513,7 +508,7 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.email}
                     onChange={update("email")}
                     placeholder="you@example.com"
-                    className="modal-input"
+                    className={inputClass}
                   />
                 </Field>
                 <Field label="Phone Number">
@@ -523,7 +518,7 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.phone}
                     onChange={update("phone")}
                     placeholder="10-digit mobile number"
-                    className="modal-input"
+                    className={inputClass}
                   />
                 </Field>
                 <Field label="College">
@@ -533,7 +528,7 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.college}
                     onChange={update("college")}
                     placeholder="Your college / university name"
-                    className="modal-input"
+                    className={inputClass}
                   />
                 </Field>
                 <Field label="Degree">
@@ -543,7 +538,7 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.degree}
                     onChange={update("degree")}
                     placeholder="e.g. B.E. Computer Science"
-                    className="modal-input"
+                    className={inputClass}
                   />
                 </Field>
                 <Field label="Address (optional)">
@@ -552,12 +547,12 @@ function ProgramApplyModal({ program, onClose }) {
                     value={form.address}
                     onChange={update("address")}
                     placeholder="Your current address"
-                    className="modal-input resize-none"
+                    className={`${inputClass} resize-none`}
                   />
                 </Field>
 
                 {errorMsg && (
-                  <p className="text-sm font-medium" style={{ color: "#DC2626" }}>
+                  <p className="text-sm font-medium text-rose-500">
                     {errorMsg}
                   </p>
                 )}
@@ -566,8 +561,7 @@ function ProgramApplyModal({ program, onClose }) {
                   type="submit"
                   disabled={status === "submitting"}
                   data-cursor="hover"
-                  className="w-full rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all duration-500 disabled:opacity-60"
-                  style={{ background: BRAND_GRADIENT }}
+                  className="w-full rounded-[var(--radius-md)] px-6 py-3 text-sm font-semibold text-text-primary bg-brand-primary hover:brightness-110 transition-all duration-200 disabled:opacity-60"
                 >
                   {status === "submitting" ? "Submitting…" : "Submit"}
                 </button>
@@ -576,26 +570,6 @@ function ProgramApplyModal({ program, onClose }) {
           )}
         </div>
       </div>
-
-      {/* Scoped input styling — keeps this self-contained without
-          touching global CSS. */}
-      <style>{`
-        .modal-input {
-          width: 100%;
-          border-radius: 0.75rem;
-          border: 1px solid rgba(0,0,0,0.12);
-          padding: 0.65rem 0.9rem;
-          font-size: 0.875rem;
-          color: ${HEADING_DARK};
-          background: #fff;
-          outline: none;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .modal-input:focus {
-          border-color: ${BRAND_PURPLE};
-          box-shadow: 0 0 0 3px rgba(152,0,232,0.12);
-        }
-      `}</style>
     </div>
   );
 }
@@ -603,7 +577,7 @@ function ProgramApplyModal({ program, onClose }) {
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide" style={{ color: LIGHT_TEXT }}>
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-muted">
         {label}
       </span>
       {children}
@@ -643,19 +617,18 @@ function TestimonialsCarousel({ testimonials }) {
         >
           {testimonials.map((t, i) => (
             <div key={t.name + i} className="w-full shrink-0 px-1">
-              <GlassPanel className="flex h-full flex-col p-7 sm:p-8" style={{ background: BG }}>
-                <i className="ti ti-quote" style={{ fontSize: "1.75rem", color: BRAND_PURPLE, opacity: 0.5 }} />
-                <p className="mt-3 flex-1 text-base leading-relaxed" style={{ color: BODY_TEXT }}>{t.quote}</p>
-                <div className="mt-6 flex items-center gap-3 border-t border-black/5 pt-4">
+              <GlassPanel className="flex h-full flex-col p-7 sm:p-8">
+                <i className="ti ti-quote text-3xl text-brand-primary/40" />
+                <p className="mt-3 flex-1 text-base leading-relaxed text-text-muted">{t.quote}</p>
+                <div className="mt-6 flex items-center gap-3 border-t border-border-default pt-4">
                   <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-semibold text-white"
-                    style={{ background: BRAND_GRADIENT }}
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-semibold text-brand-primary bg-brand-primary/10 border border-brand-primary/20"
                   >
                     {t.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold" style={{ color: HEADING_DARK }}>{t.name}</p>
-                    <p className="truncate text-xs" style={{ color: LIGHT_TEXT }}>{t.role}</p>
+                    <p className="truncate text-sm font-semibold text-text-primary">{t.name}</p>
+                    <p className="truncate text-xs text-text-muted">{t.role}</p>
                   </div>
                 </div>
               </GlassPanel>
@@ -670,7 +643,7 @@ function TestimonialsCarousel({ testimonials }) {
             onClick={() => go(index - 1)}
             aria-label="Previous testimonial"
             data-cursor="hover"
-            className={`absolute -left-4 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 text-white shadow-sm backdrop-blur transition-all duration-500 ${LUXE} hover:bg-white/20 sm:-left-5`}
+            className="absolute -left-4 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border-default bg-bg-surface text-text-muted shadow-sm backdrop-blur hover:text-text-primary hover:bg-bg-surface-elevated transition-colors duration-200 sm:-left-5"
           >
             <i className="ti ti-chevron-left" />
           </button>
@@ -678,7 +651,7 @@ function TestimonialsCarousel({ testimonials }) {
             onClick={() => go(index + 1)}
             aria-label="Next testimonial"
             data-cursor="hover"
-            className={`absolute -right-4 top-1/2 grid h-10 w-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 text-white shadow-sm backdrop-blur transition-all duration-500 ${LUXE} hover:bg-white/20 sm:-right-5`}
+            className="absolute -right-4 top-1/2 grid h-10 w-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border-default bg-bg-surface text-text-muted shadow-sm backdrop-blur hover:text-text-primary hover:bg-bg-surface-elevated transition-colors duration-200 sm:-right-5"
           >
             <i className="ti ti-chevron-right" />
           </button>
@@ -690,14 +663,116 @@ function TestimonialsCarousel({ testimonials }) {
                 onClick={() => go(i)}
                 aria-label={`Go to testimonial ${i + 1}`}
                 data-cursor="hover"
-                className={`h-1.5 rounded-full transition-all duration-500 ${LUXE}`}
-                style={i === index ? { width: "1.75rem", background: "#fff" } : { width: "0.5rem", background: "rgba(255,255,255,0.3)" }}
+                className="h-1.5 rounded-full transition-all duration-300"
+                style={
+                  i === index
+                    ? { width: "1.75rem", background: "var(--color-brand-primary)" }
+                    : { width: "0.5rem", background: "var(--color-border-default)" }
+                }
               />
             ))}
           </div>
         </>
       )}
     </div>
+  );
+}
+
+function StaticHero({ onOpenForm }) {
+  return (
+    <section className="relative overflow-hidden bg-bg-main py-20 lg:py-32 border-b border-border-default">
+      {/* Background ambient mesh */}
+      <div className="pointer-events-none absolute inset-0 bg-dotgrid opacity-10" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-[50rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-primary/5 to-brand-violet/5 blur-[120px]" />
+
+      <Section className="relative z-10 grid gap-12 lg:grid-cols-12 lg:items-center">
+        {/* Left Column: Copy */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left reveal">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-brand-primary/60" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
+              SIMATRIX ACADEMY
+            </span>
+          </div>
+          
+          <h1 className="mt-6 text-display text-text-primary">
+            Build Skills.<br />
+            <span className="bg-gradient-to-r from-brand-primary via-brand-indigo to-brand-violet bg-clip-text text-transparent">
+              Build Your Future.
+            </span>
+          </h1>
+          
+          <p className="mt-6 text-body-large text-text-muted max-w-xl leading-relaxed">
+            Gain industry-ready technology expertise with mentor-led programs, real-world portfolio projects, and dedicated career placement support.
+          </p>
+          
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button as={Link} to="/courses" size="lg" variant="primary">
+              Explore Courses
+            </Button>
+            <Button
+              as="button"
+              onClick={() => onOpenForm("career-guidance")}
+              size="lg"
+              variant="outline"
+            >
+              Talk to a Career Expert
+            </Button>
+          </div>
+        </div>
+
+        {/* Right Column: Visual Mockup / Floating Cards */}
+        <div className="lg:col-span-5 relative flex justify-center lg:justify-end reveal" style={{ "--d": "200ms" }}>
+          {/* Decorative frame box */}
+          <div className="relative w-full max-w-[380px] aspect-square rounded-[var(--radius-xl)] bg-bg-surface border border-border-default p-8 flex flex-col justify-between overflow-hidden shadow-2xl">
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/5 via-transparent to-brand-violet/5 pointer-events-none" />
+            
+            <div className="flex items-start justify-between">
+              <span className="grid h-12 w-12 place-items-center rounded-[var(--radius-md)] bg-brand-primary/10 text-brand-primary text-xl">
+                <i className="ti ti-code" />
+              </span>
+              <span className="text-xs font-semibold bg-accent-gold/10 text-accent-gold px-2.5 py-1 rounded-full border border-accent-gold/20 uppercase tracking-wider">
+                Elite Partner
+              </span>
+            </div>
+            
+            <div className="mt-8">
+              <p className="text-caption text-brand-primary uppercase tracking-widest font-bold">NEXT COHORT</p>
+              <h3 className="text-text-primary mt-1 font-bold">Admissions Open</h3>
+              <p className="text-small text-text-muted mt-2">Learn MERN Full Stack, Python Data Science, AWS Cloud Architecture, and DevOps.</p>
+            </div>
+            
+            <div className="border-t border-border-default pt-6 mt-6 flex justify-between items-center text-xs">
+              <div className="flex items-center gap-1.5 text-text-muted">
+                <i className="ti ti-users text-sm text-brand-primary" />
+                <span>12 Seats left</span>
+              </div>
+              <button onClick={() => onOpenForm("internship")} className="text-brand-primary font-bold hover:underline">Apply Now →</button>
+            </div>
+          </div>
+
+          {/* Floating badge 1 */}
+          <div className="absolute -top-6 -left-6 bg-bg-surface border border-border-default shadow-lg p-4 rounded-[var(--radius-md)] flex items-center gap-3 animate-bounce [animation-duration:5s]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 soft-pulse" />
+            <div className="text-xs">
+              <p className="font-bold text-text-primary">100% Placement</p>
+              <p className="text-[10px] text-text-muted">Assistance Guaranteed</p>
+            </div>
+          </div>
+
+          {/* Floating badge 2 */}
+          <div className="absolute -bottom-6 -right-6 bg-bg-surface border border-border-default shadow-lg p-4 rounded-[var(--radius-md)] flex items-center gap-3 animate-bounce [animation-duration:7s]">
+            <span className="h-8 w-8 grid place-items-center rounded-full bg-accent-gold/15 text-accent-gold">
+              <i className="ti ti-award" />
+            </span>
+            <div className="text-xs">
+              <p className="font-bold text-text-primary">Best IT Training</p>
+              <p className="text-[10px] text-text-muted">Regional Award Winner</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+    </section>
   );
 }
 
@@ -708,10 +783,6 @@ export default function Home() {
   const enquiryRef = useRef(null);
   const [activeProgram, setActiveProgram] = useState(null); // "internship" | "career-guidance" | null
 
-  // Locked at the exact moment of click — not in an effect — so the
-  // page can never scroll in the gap between clicking a hotspot and
-  // the modal painting. The modal opens instantly on top of wherever
-  // the hero currently is; nothing scrolls.
   const openProgramForm = (program) => {
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
@@ -777,15 +848,15 @@ export default function Home() {
 
   if (error)
     return (
-      <Section className="py-24 text-center" style={{ background: BG }}>
-        <p style={{ color: BODY_TEXT }}>{error}</p>
+      <Section className="py-24 text-center bg-bg-main">
+        <p className="text-text-muted">{error}</p>
       </Section>
     );
 
   if (!data)
     return (
-      <div className="grid place-items-center py-32" style={{ background: BG }}>
-        <Spinner className="text-3xl" style={{ color: BRAND_PURPLE }} />
+      <div className="grid place-items-center py-32 bg-bg-main">
+        <Spinner className="text-3xl" />
       </div>
     );
 
@@ -794,15 +865,10 @@ export default function Home() {
   const stats = data.stats && data.stats.length ? data.stats : FALLBACK_STATS;
   const testimonials = data.testimonials && data.testimonials.length ? data.testimonials : FALLBACK_TESTIMONIALS;
 
-  const scrollToEnquiry = () => {
-    enquiryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <div ref={scopeRef}>
-      {/* ── Hero carousel — takes the full viewport height, three
-           banners rotating, each with its own working buttons ── */}
-      <HeroCarousel onScrollToEnquiry={scrollToEnquiry} onOpenForm={openProgramForm} />
+      {/* ── Static Hero with visual right column ── */}
+      <StaticHero onOpenForm={openProgramForm} />
 
       {activeProgram &&
         createPortal(
@@ -810,9 +876,28 @@ export default function Home() {
           document.body
         )}
 
-      {/* ── Features — every card is the same size, no spotlight/bento layout ── */}
-      <Section className="relative flex min-h-svh w-full flex-col justify-center py-20" style={{ background: BG }}>
-        <LuxeHeading
+      {/* ── Statistics Grid ── */}
+      <Section className="py-12 bg-bg-main border-b border-border-default">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div key={i} className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-border-default bg-bg-surface p-5">
+              <span className="grid h-12 w-12 place-items-center rounded-[var(--radius-md)] bg-brand-primary/10 text-2xl text-brand-primary">
+                <i className={icon(s.icon)} />
+              </span>
+              <div>
+                <p className="font-display text-2xl font-bold text-text-primary">
+                  <Counter to={parseInt(s.value) || 500} suffix={s.value.includes("+") ? "+" : s.value.includes("%") ? "%" : ""} />
+                </p>
+                <p className="text-xs text-text-muted uppercase tracking-wider">{s.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ── Features ── */}
+      <Section className="relative flex min-h-svh w-full flex-col justify-center py-20 bg-bg-main">
+        <SectionHeading
           eyebrow="Why Simatrix"
           title="Everything you need to actually get hired"
           subtitle="Not just lectures — a learning path built around real, measurable outcomes."
@@ -821,18 +906,17 @@ export default function Home() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {data.features.map((f, i) => (
             <Reveal key={f.id} delay={i * 90} className="gsap-rise">
-              <GlassPanel className="flex h-full flex-col border-black/10 p-6 hover:shadow-xl">
+              <GlassPanel className="flex h-full flex-col p-6">
                 <span
-                  className={`grid h-12 w-12 place-items-center rounded-xl text-2xl transition-all duration-500 ${LUXE} group-hover:scale-105`}
-                  style={{ background: "rgba(152,0,232,0.1)", color: BRAND_PURPLE }}
+                  className="grid h-12 w-12 place-items-center rounded-[var(--radius-md)] text-2xl text-brand-primary bg-brand-primary/10 group-hover:scale-105 transition-transform duration-200"
                 >
                   <i className={icon(f.icon)} />
                 </span>
                 <div className="mt-4">
-                  <h3 className="font-display text-lg font-semibold tracking-tight" style={{ color: HEADING_DARK }}>
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-text-primary">
                     {f.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: BODY_TEXT }}>{f.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">{f.description}</p>
                 </div>
               </GlassPanel>
             </Reveal>
@@ -840,11 +924,11 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section style={{ background: BG }}><Hairline /></Section>
+      <Section className="bg-bg-main"><Hairline /></Section>
 
-      {/* ── Categories ───────────────────────────────────────── */}
-      <Section className="flex min-h-svh w-full flex-col justify-center py-12" style={{ background: BG }}>
-        <LuxeHeading
+      {/* ── Categories ── */}
+      <Section className="flex min-h-svh w-full flex-col justify-center py-12 bg-bg-main">
+        <SectionHeading
           eyebrow="Course Categories"
           title="Pick your path, start today"
           subtitle="From your first line of code to advanced, job-ready expertise — every path leads to a portfolio, not just a certificate."
@@ -855,29 +939,23 @@ export default function Home() {
             <Reveal key={cat.id} delay={i * 70} className="gsap-rise">
               <Link to={`/courses?category=${cat.slug}`} data-cursor="hover">
                 <GlassPanel
-                  className="flex items-center gap-5 border-black/10 p-5 hover:shadow-lg"
-                  style={{ background: i % 3 === 1 ? SECTION_BG : BG }}
+                  className={`flex items-center gap-5 p-5 border border-border-default rounded-[var(--radius-lg)] ${i % 3 === 1 ? "bg-bg-surface-elevated" : "bg-bg-surface"}`}
                 >
                   <span
-                    className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl transition-all duration-500 ${LUXE} group-hover:scale-105 group-hover:rounded-xl`}
-                    style={{ background: "rgba(152,0,232,0.1)", color: BRAND_PURPLE }}
+                    className="grid h-14 w-14 shrink-0 place-items-center rounded-[var(--radius-lg)] text-2xl text-brand-primary bg-brand-primary/10 group-hover:scale-105 group-hover:rounded-[var(--radius-md)] transition-all duration-300"
                   >
                     <i className={icon(cat.icon)} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display font-semibold tracking-tight" style={{ color: HEADING_DARK }}>{cat.name}</h3>
+                    <h3 className="font-display font-semibold tracking-tight text-text-primary">{cat.name}</h3>
                     <span
-                      className="mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                      style={{ background: "rgba(152,0,232,0.08)", color: BRAND_PURPLE }}
+                      className="mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-brand-primary/10 text-brand-primary border border-brand-primary/20"
                     >
                       {(cat.courses || []).length} courses
                     </span>
                   </div>
                   <i
-                    className="ti ti-chevron-right shrink-0 transition-all duration-500 group-hover:translate-x-1"
-                    style={{ color: LIGHT_TEXT }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = BRAND_PURPLE)}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = LIGHT_TEXT)}
+                    className="ti ti-chevron-right shrink-0 text-text-muted group-hover:text-brand-primary transition-colors group-hover:translate-x-1"
                   />
                 </GlassPanel>
               </Link>
@@ -886,9 +964,9 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ── Featured courses ─────────────────────────────────── */}
-      <Section className="flex min-h-svh w-full flex-col justify-center py-16" style={{ background: BG }}>
-        <LuxeHeading eyebrow="Popular Courses" title="Start with our most-loved programs" center />
+      {/* ── Featured courses ── */}
+      <Section className="flex min-h-svh w-full flex-col justify-center py-16 bg-bg-main">
+        <SectionHeading eyebrow="Popular Courses" title="Start with our most-loved programs" center />
         <div className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
           {featuredCourses.map((c, i) => (
             <Reveal key={c.id} delay={(i % 4) * 90} className="w-[78vw] shrink-0 snap-start gsap-rise sm:w-auto sm:shrink">
@@ -897,22 +975,22 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-12 text-center">
-          <Link
+          <Button
+            as={Link}
             to="/courses"
-            data-cursor="hover"
-            className={`group inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-500 ${LUXE} hover:-translate-y-0.5 hover:text-white`}
-            style={{ borderColor: "rgba(152,0,232,0.3)", color: LINK_COLOR }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = BUTTON_HOVER)}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+            variant="outline"
+            size="md"
+            className="group"
           >
             View all courses
-            <i className="ti ti-arrow-right transition-transform duration-500 group-hover:translate-x-1" />
-          </Link>
+            <i className="ti ti-arrow-right transition-transform duration-200 group-hover:translate-x-1" />
+          </Button>
         </div>
       </Section>
 
-      {/* ── Testimonials — one at a time, carousel-style ─────── */}
-<Section className="flex min-h-svh w-full flex-col justify-center py-16" style={{ background: DARK_GRADIENT }}>        <LuxeHeading
+      {/* ── Testimonials ── */}
+      <Section className="flex min-h-svh w-full flex-col justify-center py-16 bg-bg-surface border-t border-b border-border-default">
+        <SectionHeading
           eyebrow="Student Success"
           title="Don't just take our word for it"
           subtitle="Real learners, real placements — here's what a few of them have to say."
@@ -921,40 +999,31 @@ export default function Home() {
         <TestimonialsCarousel testimonials={testimonials} />
       </Section>
 
-      {/* ── CTA / Enquiry form — hero "Enroll Now" hotspot scrolls
-           here. "Book Free Session" / "Apply Now" open the modal
-           above instead. ─────────────────────────────────────── */}
-      <Section className="flex min-h-svh w-full flex-col justify-center py-16" style={{ background: BG }}>
+      {/* ── CTA / Enquiry form ── */}
+      <Section className="flex min-h-svh w-full flex-col justify-center py-16 bg-bg-main">
         <div
           ref={enquiryRef}
-          className="relative overflow-hidden rounded-3xl border border-black/10"
-          style={{ color: HEADING_DARK, background: BRAND_GRADIENT_SOFT }}
+          className="relative overflow-hidden rounded-[var(--radius-xl)] border border-border-default bg-bg-surface px-8 py-8 lg:p-12 shadow-2xl"
         >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-1"
-            style={{ background: BRAND_GRADIENT }}
-          />
-
-          <div className="relative grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-2">
+          <div className="relative grid items-center gap-8 lg:grid-cols-2">
             <div className="gsap-rise">
               <div className="flex items-center gap-3">
-                <span className="h-px w-10" style={{ background: BRAND_PURPLE }} />
-                <span className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: BRAND_PURPLE }}>Visit Us</span>
+                <span className="h-px w-10 bg-brand-primary" />
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-primary">Visit Us</span>
               </div>
-              <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl" style={{ color: HEADING_DARK }}>Your seat is one visit away</h2>
-              <p className="mt-4 leading-relaxed" style={{ color: BODY_TEXT }}>
+              <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl text-text-primary">Your seat is one visit away</h2>
+              <p className="mt-4 leading-relaxed text-text-muted">
                 Drop by our head office or any of our branches — our counselors
                 will map out the right course for your goals, no pressure, no jargon.
               </p>
-              <div className="mt-7 space-y-2.5 text-sm" style={{ color: BODY_TEXT }}>
-                <p className="flex items-center gap-2.5"><i className="ti ti-map-pin" style={{ color: BRAND_PURPLE }} /> Update with real address</p>
-                <p className="flex items-center gap-2.5"><i className="ti ti-phone" style={{ color: BRAND_PURPLE }} /> Update with real phone</p>
-                <p className="flex items-center gap-2.5"><i className="ti ti-clock" style={{ color: BRAND_PURPLE }} /> Mon–Sat 9AM–7PM · Sun 10AM–3PM</p>
+              <div className="mt-7 space-y-2.5 text-sm text-text-muted">
+                <p className="flex items-center gap-2.5"><i className="ti ti-map-pin text-brand-primary" /> Update with real address</p>
+                <p className="flex items-center gap-2.5"><i className="ti ti-phone text-brand-primary" /> Update with real phone</p>
+                <p className="flex items-center gap-2.5"><i className="ti ti-clock text-brand-primary" /> Mon–Sat 9AM–7PM · Sun 10AM–3PM</p>
               </div>
             </div>
 
-            <GlassPanel className="gsap-rise overflow-hidden" style={{ background: BG }}>
-              <div className="h-1 w-full" style={{ background: BRAND_GRADIENT }} />
+            <GlassPanel className="gsap-rise overflow-hidden border border-border-default bg-bg-surface rounded-[var(--radius-lg)] p-0">
               <div className="p-6">
                 <EnquiryForm courses={allCourses} compact />
               </div>
@@ -962,21 +1031,6 @@ export default function Home() {
           </div>
         </div>
       </Section>
-    </div>
-  );
-}
-
-/* ── Section heading ───────────────────────────────────────── */
-function LuxeHeading({ eyebrow, title, subtitle, center }) {
-  return (
-    <div className={`gsap-rise ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}>
-      <div className={`flex items-center gap-3 ${center ? "justify-center" : ""}`}>
-        <span className="h-px w-10" style={{ background: BRAND_PURPLE }} />
-        <span className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: BRAND_PURPLE }}>{eyebrow}</span>
-        {center && <span className="h-px w-10" style={{ background: BRAND_PURPLE }} />}
-      </div>
-      <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl" style={{ color: HEADING_DARK }}>{title}</h2>
-      {subtitle && <p className="mt-3 leading-relaxed" style={{ color: LIGHT_TEXT }}>{subtitle}</p>}
     </div>
   );
 }

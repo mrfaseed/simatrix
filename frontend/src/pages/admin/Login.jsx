@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { useToast } from "../../components/ui";
+import { useSeo } from "../../lib/useSeo";
 
 /* ============================================================================
    ELYSIUM ACADEMY — ADMIN LOGIN
@@ -700,6 +701,11 @@ export default function Login() {
   const navigate = useNavigate();
   const toast = useToast();
 
+  useSeo({
+    title: "Admin Login · Simatrix Academy",
+    description: "Sign in to Simatrix Academy administration panel.",
+  });
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -780,7 +786,7 @@ export default function Login() {
         >
           <Sigil size={92} />
           <span className="ea-display text-[26px] font-semibold tracking-wide text-white">
-            Elysium{" "}
+            Simatrix{" "}
             <span
               className="italic"
               style={{
